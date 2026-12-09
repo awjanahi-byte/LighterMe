@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lighter Me – 5 kg Tracker</title>
+<meta name="claude:search" content="A multi-page personal habit tracker for a gentle 5 kg weight-loss goal. Log steps toward 8,000, tick eating habits to earn fake coins, track weight, and spend coins in a rewards shop where a big reward like a Lego set unlocks when the goal is nearly reached. Looks like a clean wellness and game-style app.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#fbf7f2;--card:#fff;--ink:#2b2a33;--mute:#6f6c78;--acc:#2f9e7e;--acc2:#e8f6f1;--line:#e9e3da;--gold:#f2b632}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181c;--card:#212328;--ink:#f0eee9;--mute:#9b98a4;--acc:#4cc4a2;--acc2:#1f3a33;--line:#33353c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181c;--card:#212328;--ink:#f0eee9;--mute:#9b98a4;--acc:#4cc4a2;--acc2:#1f3a33;--line:#33353c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 16px 100px}
+h1{font-size:1.5rem;margin:4px 0 2px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.bar{height:12px;background:var(--acc2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=number],input[type=text]{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:110px;min-width:0}
+input[type=text]{flex:1;width:auto}
+button{font:inherit;padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:var(--acc2);color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+label.h{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.h:last-child{border:0}
+label.h input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px;flex:none}
+label.h em{margin-left:auto;font-style:normal;color:var(--gold);font-weight:700;white-space:nowrap}
+.big{font-size:2rem;font-weight:700}
+.mute{color:var(--mute);font-size:.9rem}
+.coins{display:flex;align-items:center;gap:8px;background:var(--acc2);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.coins span{color:var(--gold);font-size:1.3rem}
+.week{display:flex;gap:6px}
+.week div{flex:1;text-align:center;font-size:.75rem;color:var(--mute)}
+.week b{display:block;height:46px;border-radius:8px;background:var(--acc2);margin-bottom:4px;position:relative;overflow:hidden}
+.week b i{position:absolute;bottom:0;left:0;right:0;background:var(--acc)}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border:0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--mute)}
+.rw{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rw:last-child{border:0}
+.rw .t{flex:1}
+.rw .t b{display:block}
+.tag{font-size:.75rem;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 6px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:528px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;font-weight:600;display:none;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:4}
+nav button{flex:1;background:none;color:var(--mute);font-size:.75rem;padding:6px 2px;border-radius:10px}
+nav button span{display:block;font-size:1.3rem;line-height:1.2}
+nav button.on{color:var(--acc);background:var(--acc2)}
+body{background:linear-gradient(180deg,var(--acc2),var(--bg) 280px) no-repeat,var(--bg)}
+.mas{display:flex;gap:12px;align-items:center;background:var(--acc2);border:2px dashed var(--acc);border-radius:20px;padding:12px;margin-bottom:14px}
+.mas svg{flex:none;width:84px;height:84px}
+.bub{background:var(--card);border-radius:14px;padding:10px 14px;font-weight:600;position:relative}
+.hop{animation:hop .7s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-8deg)}60%{transform:translateY(0) rotate(8deg)}80%{transform:translateY(-8px)}}
+.fx{position:fixed;left:0;right:0;top:40%;pointer-events:none;z-index:9;text-align:center}
+.fx span{position:absolute;font-size:1.6rem;animation:fly 1.3s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-140px) scale(1.4)}}
+#stepFb{font-weight:600;margin:10px 0 0}
+textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.pg{display:none}.pg.on{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Lighter Me 🌿</h1>
+<p class="sub">Small habits earn coins. Reach your goal, earn the big reward.</p>
+<p class="mute" id="syncMsg" style="margin:-8px 0 12px">💾 Saved on this device</p>
+<div class="coins">🪙 <span id="coinN">0</span> coins<small id="streak" style="margin-left:auto"></small><small class="mute" style="margin-left:8px;font-weight:400" id="coinSub"></small></div>
+
+<div class="pg" id="p-today">
+<div class="mas"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="mg" style="transform-origin:60px 100px"><ellipse cx="60" cy="72" rx="38" ry="38" fill="#4cc4a2"/><path d="M60 34C40 8 18 16 24 38 44 42 55 39 60 34Z" fill="#2f9e7e"/><path d="M60 34C80 8 102 16 96 38 76 42 65 39 60 34Z" fill="#2f9e7e"/><circle cx="47" cy="68" r="5" fill="#2b2a33"/><circle cx="73" cy="68" r="5" fill="#2b2a33"/><path d="M48 82Q60 95 72 82" stroke="#2b2a33" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="37" cy="80" r="6" fill="#ff9fb0" opacity=".6"/><circle cx="83" cy="80" r="6" fill="#ff9fb0" opacity=".6"/></g></svg><div class="bub" id="bub">Hi Amna! I'm Sprout. Every small step counts 🌱</div></div>
+<section class="card">
+<h2>Today's steps</h2>
+<div class="big"><span id="stepsNow">0</span> <span class="mute">/ 8,000</span></div>
+<div class="bar" style="margin:10px 0"><i id="stepBar"></i></div>
+<div class="row"><input type="number" id="stepsIn" inputmode="numeric" placeholder="Steps"><button id="stepsBtn">Save</button></div>
+<p id="stepFb" class="mute">Log your steps to get feedback.</p>
+<p class="mute" style="margin:8px 0 0">Hit 8,000 = +10 coins</p>
+</section>
+<p class="mute" id="cheatNote">🍫 Cheat day is Friday: up to 2 sweets.</p>
+<section class="card" id="cheat" style="display:none"><h2>🍫 Friday cheat day</h2><p class="mute" style="margin-top:0">Up to 2 sweets today won't undo your week. Tick each one and write what it was.</p><div id="sn"></div><div class="row"><button class="ghost" id="swX">+ I had an extra one</button><span id="swMsg" class="mute"></span></div></section>
+<section class="card">
+<h2>Today's eating habits</h2>
+<div id="habits"></div>
+<p class="mute" id="habitScore" style="margin:10px 0 0"></p>
+</section>
+<section class="card"><h2>📝 Notes</h2><textarea id="note" rows="3" placeholder="Slip-up or hard moment? What happened? (optional)"></textarea></section>
+</div>
+
+<div class="pg" id="p-progress">
+<section class="card"><h2>🔥 Streak</h2><div class="row" style="justify-content:space-around;text-align:center"><div><div class="big" id="stCur">0</div><span class="mute">current (days)</span></div><div><div class="big" id="stBest">0</div><span class="mute">best (days)</span></div></div><p class="mute" style="margin:10px 0 0">A streak day = 3 or more habits, or 8,000 steps.</p></section>
+<section class="card">
+<h2>Last 7 days</h2>
+<div class="week" id="week"></div>
+<p class="mute" style="margin:10px 0 0">Bar height = habits done. Outlined days hit 8,000 steps.</p>
+</section>
+<section class="card">
+<h2>Weight</h2>
+<div class="row" style="margin-bottom:10px">
+<input type="number" step="0.1" id="wIn" inputmode="decimal" placeholder="kg">
+<button id="wBtn">Log</button>
+<button class="ghost" id="wStart">Set start</button>
+</div>
+<div id="wInfo" class="mute">Enter your starting weight and tap "Set start". Your goal will be 5 kg lower.</div>
+<div class="bar" style="margin-top:10px"><i id="wBar"></i></div>
+<p class="mute" style="margin:10px 0 0">Weigh once a week, same morning and time. Daily numbers jump around.</p>
+</section>
+</div>
+
+<div class="pg" id="p-history">
+<section class="card"><h2>Weekly review (last 7 days)</h2><div id="review"></div></section>
+<section class="card"><h2>History</h2><div id="hist"></div></section>
+</div>
+
+<div class="pg" id="p-rewards">
+<section class="card">
+<h2>Rewards shop</h2>
+<p class="mute" style="margin-top:0">Small rewards just need coins. Big rewards also unlock once you've lost 4 kg or more (nearly there!).</p>
+<div id="shop"></div>
+</section>
+<section class="card">
+<h2>Add your own reward</h2>
+<div class="row" style="margin-bottom:8px"><input type="text" id="rName" placeholder="Reward name"><input type="number" id="rPrice" inputmode="numeric" placeholder="Coins (700+)"></div>
+<label class="row mute" style="margin-bottom:10px"><input type="checkbox" id="rBig" style="width:20px;height:20px;accent-color:var(--acc)"> Big reward (needs the weight goal too)</label>
+<button id="rAdd">Add</button>
+</section>
+<section class="card"><h2>Bought</h2><div id="owned" class="mute">Nothing yet.</div></section>
+</div>
+
+<div class="pg" id="p-tips">
+<section class="card">
+<h2>Eating well when family cooks</h2>
+<details open><summary>Big portions</summary><p>Serve your own plate when you can. Fill half with veg or salad, start with a smaller amount of rice or bread, and wait 10 minutes before deciding on seconds.</p></details>
+<details><summary>Snacking and sweets</summary><p>Don't ban them, plan them. Put one portion on a plate instead of eating from the packet, and keep fruit, yogurt or nuts visible and easy to reach. During test season, keep a snack ready so you don't grab whatever's nearby.</p></details>
+<details><summary>Fast food and drinks</summary><p>Choose the smaller size, grilled over fried, and water or unsweetened drinks. Swap soda and sweet drinks first. It's one of the easiest wins.</p></details>
+<details><summary>Cooking for yourself</summary><p>Pick two or three simple meals you like with protein plus veg (eggs, grilled chicken, lentils, yogurt bowls) and repeat them.</p></details>
+<details><summary>Pace</summary><p>Around 0.25 to 0.5 kg a week is a healthy pace, so 5 kg takes roughly 3 to 5 months. Missing a day is fine; just do the next meal well. If you're under 18 or have any health concerns, check in with a doctor first.</p></details>
+</section>
+<section class="card"><h2>💾 Backup</h2><p class="mute" style="margin-top:0">Copy this text somewhere safe (like your Notes app). To restore, paste it here and tap Restore.</p><textarea id="bk" rows="4"></textarea><div class="row" style="margin-top:8px"><button class="ghost" id="bkShow">Show backup</button><button id="bkRestore">Restore</button><span class="mute" id="bkMsg"></span></div></section>
+<button class="ghost" id="reset" style="width:100%">Reset all data</button>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+<nav id="nav"></nav>
+<script>
+var KEY="lighterme",H=["Served my own plate / smaller first portion","Waited 10 min before seconds","Swapped a sweet or snack for fruit, yogurt or nuts","No sugary drinks","No fast food (or chose the smaller, grilled option)","Half my plate was veg or salad"];
+var C=[3,3,4,3,5,2];function dc(d){var t=d.steps>=8000?10:0;d.h.forEach(function(i){t+=C[i]});return t}
+var PAGES=[["today","✅","Today"],["progress","📈","Progress"],["history","📖","History"],["rewards","🎁","Rewards"],["tips","💡","Tips"]];
+var S={days:{},start:null,w:[],rewards:null,bought:[]};
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+if(!S.rewards)S.rewards=[{n:"Big Lego set",p:1500,big:1},{n:"New notebook or pens",p:700},{n:"Movie night",p:800},{n:"New crochet yarn",p:900}];
+if(!S.bought)S.bought=[];defaults();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+function dk(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
+var today=dk(new Date());
+function day(k){if(!S.days[k])S.days[k]={steps:0,h:[]};return S.days[k]}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function earned(){var t=0;for(var k in S.days){var d=S.days[k];t+=dc(d)}return t}
+function spent(){return S.bought.reduce(function(a,b){return a+b.p},0)}
+function lost(){if(S.start==null)return 0;var c=S.w.length?S.w[S.w.length-1].v:S.start;return S.start-c}
+var MSG=["You're doing amazing! 💚","Yes! That's the spirit! 🌟","One habit closer to your big reward! 🎁","Look at you go! 🚀","So proud of you, Amna! 💚","Small steps, big wins! 🌱","Healthy choice, great job! ✨"];
+function cheer(m){var g=$("mg");g.classList.remove("hop");void g.getBoundingClientRect();g.classList.add("hop");$("bub").textContent=m||MSG[Math.floor(Math.random()*MSG.length)];
+var f=document.createElement("div");f.className="fx";var E=["⭐","🎉","💚","✨","🌟","🍀"];for(var i=0;i<8;i++){var s=document.createElement("span");s.textContent=E[i%6];s.style.left=(10+i*11)+"%";s.style.animationDelay=(i*0.07)+"s";f.appendChild(s)}document.body.appendChild(f);setTimeout(function(){f.remove()},1800)}
+function stepFb(){var v=day(today).steps,t,e=$("stepFb");
+if(!v){t="Log your steps to get feedback."}
+else if(v<3000)t="🌱 A start! Today is a bit low. The sweet spot for you is 8,000 to 10,000 steps. Try a short walk after your next meal.";
+else if(v<6000)t="👍 Getting there. Aim for 8,000 to 10,000 steps a day, so about "+(8000-v).toLocaleString()+" more today.";
+else if(v<8000)t="💪 So close! Only "+(8000-v).toLocaleString()+" steps to the 8,000 mark. A 15-minute walk gets you there.";
+else if(v<=11000)t="🌟 Excellent! You're in the perfect 8,000 to 10,000 zone. Leave it there.";
+else t="🏆 Amazing day! You're past the perfect zone, so no need to push more. Rest is part of the plan.";
+e.textContent=t}
+var uid=null,ref=null,ok=false,tm=null;
+function setSync(t){$("syncMsg").textContent=t}
+function defaults(){S.rewards&&S.rewards.forEach(function(r){if(r.p<700)r.p={"New notebook or pens":700,"Movie night":800,"New crochet yarn":900}[r.n]||700});if(!S.days)S.days={};if(!S.w)S.w=[];if(!S.bought)S.bought=[];if(!S.rewards)S.rewards=[{n:"Big Lego set",p:1500,big:1},{n:"New notebook or pens",p:700},{n:"Movie night",p:800},{n:"New crochet yarn",p:900}]}
+function push(){if(!ok||!ref)return;clearTimeout(tm);tm=setTimeout(function(){ref.set(JSON.parse(JSON.stringify(S))).then(function(){setSync("☁️ Synced to your account")}).catch(function(){setSync("⚠️ Couldn't sync, saved on this device")})},500)}
+async function initSync(){try{if(!window.claude)return;var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return;uid=await u.id();ref=d.collection("data/users/"+uid).doc("state");
+var snap=await Promise.race([ref.get(),new Promise(function(_,j){setTimeout(j,10000)})]);
+if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;
+if(snap.exists){S=JSON.parse(JSON.stringify(snap.data()));defaults();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ok=true;render()}
+else{ok=true;await ref.set(JSON.parse(JSON.stringify(S)))}
+setSync("☁️ Synced to your account")}catch(e){setSync("💾 Saved on this device (sign-in sync unavailable)")}}
+var TIP=["Serve your own plate before everyone starts, so you pick the portion first.","Set a 10-minute timer after your first plate and sip water while you wait.","Keep fruit or yogurt in sight and sweets out of sight.","Carry a water bottle and replace one sugary drink a day.","Decide on the smaller or grilled option before you look at the menu.","Put salad or veg on your plate first, then add the rest."];
+function wk(off){var a=[];for(var n=6+off;n>=off;n--){var dt=new Date();dt.setDate(dt.getDate()-n);var k=dk(dt),x=S.days[k]||{steps:0,h:[]};a.push({k:k,d:x,dt:dt})}return a}
+function stat(a){var L=a.filter(function(o){return o.d.steps>0||o.d.h.length>0}),st=0,hb=0,hit=0,c=[0,0,0,0,0,0];L.forEach(function(o){st+=o.d.steps;hb+=o.d.h.length;if(o.d.steps>=8000)hit++;o.d.h.forEach(function(i){c[i]++})});
+return{n:L.length,avg:L.length?Math.round(st/L.length):0,pct:L.length?Math.round(hb/(L.length*6)*100):0,hit:hit,c:c}}
+function renderHist(){var cur=stat(wk(0)),pv=stat(wk(7)),h="";
+if(cur.n<3){h='<p>Log at least 3 days this week to unlock your full review. Every day you log makes it smarter 🌱</p>'}
+else{var mx=cur.c.indexOf(Math.max.apply(null,cur.c)),mn=cur.c.indexOf(Math.min.apply(null,cur.c));
+h+='<p>📅 Logged <b>'+cur.n+'/7</b> days · 👟 avg <b>'+cur.avg.toLocaleString()+'</b> steps · 🎯 <b>'+cur.hit+'</b> days at 8,000+ · ✅ habits <b>'+cur.pct+'%</b></p>';
+if(pv.n>0){var ds=cur.avg-pv.avg,dp=cur.pct-pv.pct;h+='<p class="mute">vs the week before: steps '+(ds>=0?"+":"")+ds.toLocaleString()+', habits '+(dp>=0?"+":"")+dp+'%</p>'}
+h+='<p>🌟 <b>Best habit:</b> '+H[mx]+'</p><p>🌱 <b>To improve:</b> '+H[mn]+'<br><span class="mute">'+TIP[mn]+'</span></p>';
+h+=cur.avg>=8000?'<p>👟 Steps are right on target. Keep it up!</p>':'<p>👟 Your average is about '+(8000-cur.avg).toLocaleString()+' steps under 8,000. Add a 10-minute walk after one meal.</p>';
+var fr=wk(0).filter(function(o){return o.dt.getDay()===5&&o.d.sw!=null})[0];
+if(fr)h+='<p>🍫 Cheat day: '+fr.d.sw+' sweet'+(fr.d.sw===1?"":"s")+(fr.d.sw<=2?" ✅ within budget":" (over budget, no stress)")+'</p>';
+if(S.w.length>=2){var df=S.w[S.w.length-1].v-S.w[S.w.length-2].v;h+='<p>⚖️ Last weigh-in change: <b>'+(df>0?"+":"")+df.toFixed(1)+' kg</b></p>'}}
+var nn=wk(0).filter(function(o){return o.d.note}).length;if(nn)h+='<p class="mute">📝 You wrote '+nn+' note'+(nn>1?"s":"")+' this week. Read them in History to spot patterns.</p>';$("review").innerHTML=h;
+var ks=Object.keys(S.days).sort().reverse().filter(function(k){var d=S.days[k];return d.steps>0||d.h.length>0||d.sw>0});
+$("hist").innerHTML=ks.length?ks.map(function(k){var d=S.days[k],c=dc(d);return '<div class="rw"><div class="t"><b>'+k+'</b><span class="mute">👟 '+d.steps.toLocaleString()+' · ✅ '+d.h.length+'/6'+(d.sw!=null?' · 🍫 '+d.sw+snN(d):'')+(d.note?'<br>📝 '+esc(d.note):'')+'</span></div><span>🪙 '+c+'</span></div>'}).join(""):'<p class="mute">Your days will show up here.</p>'}
+function qd(d){return d&&(d.h.length>=3||d.steps>=8000)}
+function bestStreak(){var ks=Object.keys(S.days).sort();if(!ks.length)return 0;var dt=new Date(ks[0]+"T00:00:00"),end=new Date(),b=0,r=0;while(dt<=end){if(qd(S.days[dk(dt)])){r++;if(r>b)b=r}else r=0;dt.setDate(dt.getDate()+1)}return b}
+function streak(){var n=0,dt=new Date();if(!qd(S.days[dk(dt)]))dt.setDate(dt.getDate()-1);while(qd(S.days[dk(dt)])){n++;dt.setDate(dt.getDate()-1)}return n}
+function snN(d){var a=(d.sn||[]).filter(function(x){return x.on&&x.t}).map(function(x){return esc(x.t)});return a.length?" ("+a.join(", ")+")":""}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display="none"},2600)}
+function show(){var h=(location.hash||"#today").slice(1);if(!PAGES.some(function(p){return p[0]==h}))h="today";
+PAGES.forEach(function(p){$("p-"+p[0]).className="pg"+(p[0]==h?" on":"")});
+$("nav").innerHTML=PAGES.map(function(p){return '<button data-p="'+p[0]+'" class="'+(p[0]==h?"on":"")+'"><span>'+p[1]+'</span>'+p[2]+'</button>'}).join("");window.scrollTo(0,0)}
+function render(){
+var d=day(today),bal=earned()-spent();
+$("coinN").textContent=bal;
+$("coinSub").textContent="today +"+dc(d);
+$("stepsNow").textContent=d.steps.toLocaleString();
+$("stepBar").style.width=Math.min(100,d.steps/80)+"%";stepFb();
+var fri=new Date().getDay()===5;d.sn=d.sn||[{on:0,t:""},{on:0,t:""}];var sw=d.sn.filter(function(x){return x.on}).length+(d.ex||0);if(fri)d.sw=sw;
+if(fri&&sw>2&&d.h.indexOf(2)>-1)d.h.splice(d.h.indexOf(2),1);
+$("cheat").style.display=fri?"block":"none";$("cheatNote").style.display=fri?"none":"block";var ae=document.activeElement;if(!(ae&&ae.dataset&&ae.dataset.t!=null))$("sn").innerHTML=d.sn.map(function(x,i){return '<label class="h"><input type="checkbox" data-s="'+i+'"'+(x.on?" checked":"")+'><input type="text" data-t="'+i+'" value="'+esc(x.t)+'" placeholder="Sweet '+(i+1)+': what was it?"></label>'}).join("");
+$("swMsg").textContent=sw===0?"Zero is great too!":(sw<=2?"Within budget 💚":"Over today. No stress, fresh start tomorrow.");
+$("habits").innerHTML=H.map(function(t,i){var f=fri&&i===2;return '<label class="h"><input type="checkbox" data-i="'+i+'"'+(d.h.indexOf(i)>-1?" checked":"")+(f&&sw>2?" disabled":"")+'><span>'+(f?"Cheat day: kept sweets to 2 or fewer":t)+'</span><em>+'+C[i]+'</em></label>'}).join("");
+renderHist();if(document.activeElement!==$("note"))$("note").value=d.note||"";var sk=streak();$("streak").textContent=sk>0?"🔥 "+sk+"-day streak":"🔥 Start your streak";$("stCur").textContent=sk;$("stBest").textContent=Math.max(sk,bestStreak());
+$("habitScore").textContent=d.h.length+" of "+H.length+" done today"+(d.h.length>=4?" 🎉":"");
+var wk="";
+for(var n=6;n>=0;n--){var dt=new Date();dt.setDate(dt.getDate()-n);var x=S.days[dk(dt)]||{steps:0,h:[]};
+wk+='<div><b style="'+(x.steps>=8000?"outline:2px solid var(--acc)":"")+'"><i style="height:'+(x.h.length/H.length*100)+'%"></i></b>'+["S","M","T","W","T","F","S"][dt.getDay()]+'</div>'}
+$("week").innerHTML=wk;
+if(S.start!=null){var l=lost(),cur=S.start-l;
+$("wInfo").textContent="Start "+S.start+" kg · Now "+cur.toFixed(1)+" kg · Goal "+(S.start-5).toFixed(1)+" kg · Lost "+l.toFixed(1)+" kg";
+$("wBar").style.width=Math.max(0,Math.min(100,l/5*100))+"%"}
+var unlocked=lost()>=4;
+$("shop").innerHTML=S.rewards.map(function(r,i){var locked=r.big&&!unlocked,poor=bal<r.p;
+var note=locked?"🔒 Unlocks at 4 kg lost":(poor?"Need "+(r.p-bal)+" more coins":"Ready to buy!");
+return '<div class="rw"><div class="t"><b>'+esc(r.n)+(r.big?' <span class="tag">big</span>':'')+'</b><span class="mute">🪙 '+r.p+' · '+note+'</span></div><button data-b="'+i+'"'+(locked||poor?" disabled":"")+'>Buy</button></div>'}).join("");
+$("owned").innerHTML=S.bought.length?S.bought.map(function(b){return '<div>🎉 '+esc(b.n)+' <span class="mute">('+b.p+' coins)</span></div>'}).join(""):"Nothing yet.";
+}
+$("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)location.hash=b.dataset.p});
+window.addEventListener("hashchange",show);
+$("habits").addEventListener("change",function(e){var i=+e.target.dataset.i,d=day(today),p=d.h.indexOf(i);if(e.target.checked&&p<0){d.h.push(i);toast("+"+C[i]+" coins 🪙");cheer()}if(!e.target.checked&&p>-1)d.h.splice(p,1);save();render()});
+$("sn").addEventListener("change",function(e){var d=day(today),t=e.target;if(t.dataset.s!=null){d.sn[+t.dataset.s].on=t.checked?1:0;if(t.checked)cheer("Enjoy it, you earned a treat! 🍫💚")}if(t.dataset.t!=null)d.sn[+t.dataset.t].t=t.value.trim();save();render()});
+$("swX").onclick=function(){var d=day(today);d.ex=(d.ex||0)+1;save();render()};
+$("note").onchange=function(){day(today).note=this.value.trim();save();render()};
+$("bkShow").onclick=function(){var t=$("bk");t.value=JSON.stringify(S);t.focus();t.select();$("bkMsg").textContent="Copy it now"};
+$("bkRestore").onclick=function(){try{var o=JSON.parse($("bk").value);if(!o||typeof o.days!=="object")throw 0;S=o;defaults();save();render();$("bkMsg").textContent="Restored ✅"}catch(e){$("bkMsg").textContent="That isn't a valid backup"}};
+$("stepsBtn").onclick=function(){var v=parseInt($("stepsIn").value,10);if(isNaN(v)||v<0)return;var was=day(today).steps>=8000;day(today).steps=v;$("stepsIn").value="";if(v>=8000&&!was)toast("8,000 steps! +10 coins 🪙");save();render();if(v>=8000&&!was)cheer("8,000 steps! You are unstoppable! 🏆");else if(v>=6000)cheer("Nice walking! 👟💚")};
+$("wStart").onclick=function(){var v=parseFloat($("wIn").value);if(isNaN(v))return;S.start=v;S.w=[];$("wIn").value="";save();render()};
+$("wBtn").onclick=function(){var v=parseFloat($("wIn").value);if(isNaN(v))return;if(S.start==null)S.start=v;S.w.push({d:today,v:v});$("wIn").value="";save();render()};
+$("shop").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=S.rewards[+b.dataset.b];if(!r||b.disabled)return;S.bought.push({n:r.n,p:r.p});S.rewards.splice(+b.dataset.b,1);save();render();toast("You earned it! Enjoy "+r.n+" 🎉")});
+$("rAdd").onclick=function(){var n=$("rName").value.trim(),p=parseInt($("rPrice").value,10);if(!n||isNaN(p))return;if(p<700){toast("Rewards start at 700 coins so they feel earned 💚");return}S.rewards.push({n:n,p:p,big:$("rBig").checked?1:0});$("rName").value="";$("rPrice").value="";$("rBig").checked=false;save();render()};
+var armed=false;$("reset").onclick=function(){if(!armed){armed=true;this.textContent="Tap again to confirm reset";return}S={days:{},start:null,w:[],rewards:null,bought:[]};S.rewards=[{n:"Big Lego set",p:1500,big:1},{n:"New notebook or pens",p:700},{n:"Movie night",p:800},{n:"New crochet yarn",p:900}];save();armed=false;this.textContent="Reset all data";render()};
+show();render();initSync();
+</script>
+</body>
+</html>
